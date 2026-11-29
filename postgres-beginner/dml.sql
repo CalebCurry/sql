@@ -38,8 +38,8 @@ SELECT * FROM comment_threads LIMIT 1;
 
 -- Pagination
 -- Page 1 and page 2 of comment ids, 10 per page
-SELECT comment_id FROM comment_threads LIMIT 10 OFFSET 0;
-SELECT comment_id FROM comment_threads LIMIT 10 OFFSET 10;
+SELECT comment_id FROM comment_threads ORDER BY comment_id LIMIT 10 OFFSET 0;
+SELECT comment_id FROM comment_threads ORDER BY comment_id LIMIT 10 OFFSET 10;
 
 -- Filtering
 -- The ids of comments written by channels that were deleted
