@@ -21,3 +21,32 @@ Run them in order from `psql`, inside the `postgres-beginner` folder:
 ```
 
 Tested on PostgreSQL 19.
+
+### Run it in Docker
+
+From the `postgres-beginner` folder, this starts Postgres 19 and loads `db.sql` and `seed.sql` the first time it starts:
+
+```bash
+docker run -d --name postgres-beginner -e POSTGRES_PASSWORD=postgres \
+  -v "$PWD/db.sql:/docker-entrypoint-initdb.d/1-db.sql" \
+  -v "$PWD/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql" \
+  -v "$PWD:/sql" postgres:19
+```
+
+Then open `psql` inside it and run the queries:
+
+```bash
+docker exec -it -w /sql postgres-beginner psql -U postgres
+```
+
+```
+\i dml.sql
+```
+
+On Windows PowerShell, use `${PWD}` instead of `$PWD`, and put the command on one line.
+
+Delete the container (and its data) when you're done:
+
+```bash
+docker rm -f postgres-beginner
+```
